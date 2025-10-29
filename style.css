@@ -1,0 +1,88 @@
+/* Clean and minimal design start */
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 20px;
+    background-color: #f4f4f9; /* Light, clean background */
+    color: #333;
+}
+
+h1 {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+/* 1. Grid Layout and Responsiveness */
+.gallery {
+    display: grid;
+    /* This creates responsive columns: min size 300px, max size 1fr (fills available space) */
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); 
+    gap: 15px; /* Space between grid items */
+    max-width: 1200px; /* Optional: sets a max width for the gallery */
+    margin: 0 auto;
+}
+
+.gallery-item {
+    position: relative; /* Necessary for positioning the absolute caption */
+    overflow: hidden; /* **CRITICAL** Hides the zoomed part of the image */
+    
+    cursor: pointer;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    
+}
+
+.gallery-item img {
+    width: 100%;
+    height: 300px; /* Set a fixed height for consistent grid items */
+    display: block;
+    object-fit: cover; /* Ensures image covers the area without distortion */
+
+    /* 2. Transition for Smooth Hover Effects */
+    transition: transform 0.4s ease-in-out; 
+}
+
+/* 2. Zoom Effect on Image Hover */
+.gallery-item img:hover {
+    transform: scale(1.05); /* Slightly zooms the image */
+}
+
+/* 3. Image Caption Styling */
+.caption {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    padding: 10px;
+    background-color: rgba(0, 0, 0, 0.7); /* Dark semi-transparent background */
+    color: white;
+    text-align: center;
+    font-size: 1em;
+    font-weight: bold;
+    
+    /* Initially hide the caption */
+    opacity: 0; 
+    /* Smooth transition for the caption to appear */
+    transition: opacity 0.3s ease-in-out, transform 0.3s ease-in-out;
+    transform: translateY(100%); /* Start off-screen */
+}
+
+/* 3. Caption Appearance on Container Hover */
+.gallery-item:hover .caption {
+    opacity: 1; /* Make the caption visible */
+    transform: translateY(0); /* Slide the caption into view */
+}
+
+/* 4. Refinement for smaller devices (like portrait phones) */
+@media (max-width: 650px) {
+    .gallery {
+        /* Force two columns on smaller screens to keep images readable */
+        grid-template-columns: repeat(2, 1fr); 
+    }
+}
+
+@media (max-width: 450px) {
+    .gallery {
+        /* Force a single column on very small screens */
+        grid-template-columns: 1fr; 
+    }
+}
